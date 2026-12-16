@@ -84,12 +84,11 @@ final class RankManager {
 
 		# Inheritance
 		foreach ($this->ranks as $rank) {
-			if (isset($ranksData[$rank->getName()]["inheritance"])) {
-				foreach ($ranksData[$rank->getName()]["inheritance"] as $name) {
-					$rank_that_inherits_permissions_to_another_rank = $this->getRank($name);
-					if ($rank_that_inherits_permissions_to_another_rank !== null) {
-						$rank->addInheritance($rank_that_inherits_permissions_to_another_rank);
-					}
+			$inheritance = $ranksData[$rank->getName()]["inheritance"] ?? [];
+			foreach ($inheritance as $name) {
+				$rank_that_inherits_permissions_to_another_rank = $this->getRank($name);
+				if ($rank_that_inherits_permissions_to_another_rank !== null) {
+					$rank->addInheritance($rank_that_inherits_permissions_to_another_rank);
 				}
 			}
 		}
